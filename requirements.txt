@@ -1,0 +1,4 @@
+numpy==2.5.1
+PyWavelets==1.8.0
+matplotlib==3.11.0
+# Install PyTorch separately for your accelerator; see README.

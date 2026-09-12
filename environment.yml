@@ -1,0 +1,11 @@
+name: mt-protobalance
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.5.1
+      - PyWavelets==1.8.0
+      - matplotlib==3.11.0
+# Install the appropriate PyTorch wheel after activating this environment.
