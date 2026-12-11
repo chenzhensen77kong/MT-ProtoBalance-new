@@ -43,12 +43,8 @@ The release includes the proposed method, full supervision, Mean Teacher, and ei
 
 The shared single-basis **WaveFHR-VNet** backbone combines db4 wavelet decomposition, approximation-detail interaction, attention-refined detail skips, a transformer bottleneck, and inverse-wavelet reconstruction. Input: `B × 1 × 4800`. Output logits: `B × 3 × 4800`.
 
-<p align="center">
-  <img src="assets/fig2_backbone.png" width="100%" alt="WaveFHR-VNet encoder-decoder and approximation-detail interaction gate">
-</p>
 
-The backbone and interaction design build on earlier WaveFHR work. MT-ProtoBalance's focus is the **semi-supervised training strategy**, not a claim that every backbone component is new. See [source attribution](THIRD_PARTY_NOTICES.md).
-
+The backbone and interaction design build on earlier WaveFHR work. MT-ProtoBalance's focus is the **semi-supervised training strategy**, not a claim that every backbone component is new. 
 ## Quick start
 
 ### 1. Environment
