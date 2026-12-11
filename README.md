@@ -27,9 +27,6 @@ MT-ProtoBalance learns **Normal / Acceleration / Deceleration** segmentation fro
 |:---:|:---:|:---:|
 | **20%** labeled training records in the main protocol | **3** point-wise event classes | Teacher/prototype machinery is training-only |
 
-<p align="center">
-  <img src="assets/fig1_method_flow.png" width="100%" alt="MT-ProtoBalance training workflow: labeled supervision, EMA teacher, class-balanced pseudo-labels and temporal prototypes">
-</p>
 
 ### Three complementary ingredients
 
