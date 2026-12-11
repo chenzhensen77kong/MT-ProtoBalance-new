@@ -49,50 +49,6 @@ The shared single-basis **WaveFHR-VNet** backbone combines db4 wavelet decomposi
 
 The backbone and interaction design build on earlier WaveFHR work. MT-ProtoBalance's focus is the **semi-supervised training strategy**, not a claim that every backbone component is new. See [source attribution](THIRD_PARTY_NOTICES.md).
 
-## Results
-
-### Public LCU benchmark
-
-Reported held-out test results from the manuscript's fixed LCU split. Semi-supervised methods use **20% labeled records**, the shared backbone, and validation-only model selection. Scores below are percentages.
-
-| Method | Labeled records | Macro Dice ↑ |
-|:---|:---:|---:|
-| Full supervision | 100% | 66.25 |
-| Labeled only | 20% | 57.73 |
-| Mean Teacher | 20% | 55.94 |
-| DyCON-1D | 20% | 61.32 |
-| BoCLIS-1D | 20% | 59.29 |
-| CGS-1D | 20% | 55.02 |
-| UGAC-1D | 20% | 57.75 |
-| DuCiSC-1D | 20% | 61.67 |
-| Semi-URF-1D | 20% | 59.94 |
-| DSAF-1D | 20% | 60.16 |
-| DVDF-1D | 20% | 56.64 |
-| **MT-ProtoBalance** | **20%** | **67.08** |
-
-MT-ProtoBalance has the highest Macro Dice among the evaluated recent adaptations on this split. This does not imply superiority on every metric: Semi-URF-1D has a higher Boundary F1. Full supervision remains stronger on the four-center average.
-
-### Adding newly collected unlabeled recordings
-
-Each institutional model is retrained using its **own native training split**, supplemented with newly collected unlabeled recordings. Each is evaluated on its own unchanged held-out test set; this is not frozen LCU-to-center transfer.
-
-| Dataset | Native training pool | + Unlabeled supplement | Macro Dice gain |
-|:---|---:|---:|---:|
-| GMU-DB-84 | 55.54 | **59.52** | +3.98 pp |
-| JNU-DB-331 | 66.82 | **71.02** | +4.21 pp |
-| SMU-DB-234 | 58.70 | **59.78** | +1.08 pp |
-
-The supplement contains 1,485 eligible signal windows and requires no additional event annotations. Per-epoch optimizer updates are matched; validation stopping can produce different total training lengths. Detailed experimental boundaries are in [Reproducibility](docs/REPRODUCIBILITY.md).
-
-<details>
-<summary><strong>Component analysis: where the gains come from</strong></summary>
-
-<p align="center"><img src="assets/fig5_ablation.png" width="560" alt="Four-setting ablation: class balance supplies the main gain and temporal prototypes add a smaller improvement"></p>
-
-Stabilized MT → class balance raises Macro Dice from 58.41 to 66.81; adding prototypes reaches 67.08. Dec Dice changes slightly downward at the final step (68.37 → 68.31). The chart retains the original values and a zero baseline.
-
-</details>
-
 ## Quick start
 
 ### 1. Environment
