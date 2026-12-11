@@ -163,11 +163,6 @@ MT-ProtoBalance/
 └── tests/                              # synthetic integrity checks
 ```
 
-## Attribution and reuse
-
-This is research software for methodological evaluation, **not a validated clinical diagnostic system**. Refer to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the inherited backbone and baseline attribution. No journal acceptance or publication status is implied by this repository. Final paper citation metadata will be added when available; no DOI is invented here.
-
-No new blanket software license is assigned by this release. Existing third-party rights remain in force; obtain the authors' permission where a license has not been specified.
 
 ---
 
